@@ -45,13 +45,22 @@
 
 ---
 
+### ☕ Support Me / Donate
+Nếu bạn yêu thích những dự án của mình hoặc muốn mời mình một ly cà phê, bạn có thể ủng hộ mình tại đây:
+<p align="left">
+  <a href="https://nuoidat.netlify.app/" target="_blank">
+    <img src="https://img.shields.io/badge/Nuoi_Toi-Support_Me-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Donate" />
+  </a>
+</p>
+
+---
 ### 📊 GitHub Analytics
 <p align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=TdatVn-fpt&show_icons=true&theme=tokyonight&count_private=true" alt="GitHub Stats" />
 </p>
 
 <p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=TdatVn-fpt&theme=tokyonight" alt="GitHub Streak" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=TdatVn-fpt&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
 </p>
 
 <p align="center">
