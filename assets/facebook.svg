@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="64" viewBox="0 0 292 64" role="img" aria-labelledby="title">
+  <title id="title">Facebook · Nguyễn Tiến Đạt</title>
+  <style>
+    svg { --paper:#f8fbff; --wash:#e9f2fc; --plate:#ffffff; --ink:#14243a; --quiet:#4b6078; --line:#c8d8e8; --cyan:#087e9d; --rose:#cf3255; --grid:#b5cce4; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#101b2d; --wash:#182e48; --plate:#14243a; --ink:#eff5ff; --quiet:#a5b9d0; --line:#354b64; --cyan:#56d6ed; --rose:#ff7793; --grid:#526d8a; }
+    }
+    .sans { font-family:"Segoe UI",system-ui,sans-serif; }
+    .mono { font-family:Consolas,ui-monospace,monospace; }
+    .ink { fill:var(--ink); }
+    .quiet { fill:var(--quiet); }
+    .cyan { fill:var(--cyan); }
+    .rose { fill:var(--rose); }
+  </style>
+  <rect x="1" y="1" width="290" height="62" rx="11" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="12" y="12" width="40" height="40" rx="8" fill="var(--cyan)" fill-opacity=".085" stroke="var(--cyan)" stroke-opacity=".4"/>
+  <g transform="translate(12 12)" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 30V15c0-3 2-5 5-5h2m-13 9h12"/></g>
+  <text x="63" y="28" class="sans ink" font-size="17" font-weight="700">Facebook</text>
+  <text x="63" y="46" class="mono quiet" font-size="13">Nguyễn Tiến Đạt</text>
+  <path d="M261 32l11-11m-7 0h7v7" fill="none" stroke="var(--cyan)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
