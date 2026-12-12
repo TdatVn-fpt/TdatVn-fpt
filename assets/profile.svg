@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="396" viewBox="0 0 900 396" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="468" viewBox="0 0 900 439" role="img" aria-labelledby="title description">
   <title id="title">Nguyễn Tiến Đạt</title>
   <desc id="description">Fullstack Developer và sinh viên Kỹ thuật phần mềm tại FPT University. Phát triển web, tích hợp AI và kiểm thử.</desc>
   <style>
@@ -23,19 +23,32 @@
   </style>
   <defs>
     <linearGradient id="panel"><stop stop-color="var(--plate)"/><stop offset="1" stop-color="var(--wash)"/></linearGradient>
-    <linearGradient id="name"><stop stop-color="var(--ink)"/><stop offset=".7" stop-color="var(--cyan)"/><stop offset="1" stop-color="var(--rose)"/></linearGradient>
+    <linearGradient id="name"><stop stop-color="var(--ink)"/><stop id="name-accent" offset=".66" stop-color="var(--cyan)"/><stop offset="1" stop-color="var(--rose)"/></linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="var(--cyan)" stop-opacity="0"/>
+      <stop offset=".55" stop-color="var(--cyan)" stop-opacity=".9"/>
+      <stop offset=".82" stop-color="var(--rose)"/>
+      <stop offset="1" stop-color="var(--rose)" stop-opacity="0"/>
+    </linearGradient>
     <linearGradient id="grid-fade"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".43" stop-color="#fff"/></linearGradient>
-    <mask id="mesh-mask"><rect x="431" width="469" height="332" fill="url(#grid-fade)"/></mask>
+    <mask id="mesh-mask"><rect x="431" width="469" height="375" fill="url(#grid-fade)"/></mask>
     <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="var(--grid)" stroke-opacity=".4"/></pattern>
     <radialGradient id="globe">
       <stop stop-color="var(--plate)"/><stop offset=".75" stop-color="var(--wash)"/><stop offset="1" stop-color="var(--cyan)" stop-opacity=".18"/>
     </radialGradient>
-    <clipPath id="frame"><rect x="1" y="1" width="898" height="394" rx="18"/></clipPath>
+    <radialGradient id="globe-aura">
+      <stop offset=".5" stop-color="var(--cyan)" stop-opacity=".19"/>
+      <stop offset=".81" stop-color="var(--rose)" stop-opacity=".07"/>
+      <stop offset="1" stop-color="var(--cyan)" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame"><rect x="1" y="1" width="898" height="437" rx="18"/></clipPath>
+    <clipPath id="name-divider"><rect x="33" y="133" width="391" height="8"/></clipPath>
   </defs>
   <g clip-path="url(#frame)">
-    <rect x="1" y="1" width="898" height="394" fill="url(#panel)"/>
-    <rect x="431" width="469" height="332" fill="url(#grid)" mask="url(#mesh-mask)"/>
+    <rect x="1" y="1" width="898" height="437" fill="url(#panel)"/>
+    <rect x="431" width="469" height="375" fill="url(#grid)" mask="url(#mesh-mask)"/>
     <path d="M21 1H302" stroke="url(#name)" stroke-width="4"/>
+    <rect id="hero-edge-beam" x="-180" width="180" height="3" fill="url(#beam)"/>
   </g>
 
   <g class="mono" font-weight="700" font-size="13" letter-spacing=".55">
@@ -49,32 +62,42 @@
 
   <text x="29" y="118" class="sans" fill="url(#name)" font-weight="780" font-size="59" letter-spacing="-1.7" textLength="445" lengthAdjust="spacingAndGlyphs">Nguyễn Tiến Đạt</text>
   <path d="M33 137H424" stroke="var(--line)" stroke-width="2"/>
-  <path d="M33 137h161" stroke="url(#name)" stroke-width="2"/>
+  <g clip-path="url(#name-divider)">
+    <rect id="hero-name-beam" x="-130" y="135.7" width="130" height="2.6" fill="url(#beam)"/>
+  </g>
   <text x="33" y="172" class="sans rose" font-weight="700" font-size="25">Fullstack Developer</text>
   <text id="hero-command" x="34" y="207" class="mono ink" font-weight="700" font-size="18"><tspan class="cyan">&gt;</tspan> Ship it, test it, improve it.</text>
   <rect id="hero-cursor" x="375" y="192" width="8" height="18" rx="1" fill="var(--line)"/>
 
+  <g id="hero-focus-backgrounds" fill="var(--cyan)" fill-opacity=".045">
+    <rect x="33" y="225" width="406" height="28" rx="6"/>
+    <rect x="33" y="258" width="406" height="28" rx="6"/>
+    <rect x="33" y="291" width="406" height="28" rx="6"/>
+    <rect x="33" y="324" width="406" height="28" rx="6"/>
+  </g>
   <g class="sans ink" font-weight="650" font-size="18">
-    <rect x="33" y="225" width="406" height="28" rx="6" fill="var(--cyan)" fill-opacity=".065" stroke="var(--cyan)" stroke-opacity=".17"/>
     <rect x="34" y="230" width="3" height="18" rx="1.5" fill="var(--rose)"/>
     <text x="48" y="245">Phát triển web</text>
-    <rect x="33" y="258" width="406" height="28" rx="6" fill="var(--cyan)" fill-opacity=".065" stroke="var(--cyan)" stroke-opacity=".17"/>
     <rect x="34" y="263" width="3" height="18" rx="1.5" fill="var(--cyan)"/>
     <text x="48" y="278">Tích hợp AI</text>
-    <rect x="33" y="291" width="406" height="28" rx="6" fill="var(--cyan)" fill-opacity=".065" stroke="var(--cyan)" stroke-opacity=".17"/>
     <rect x="34" y="296" width="3" height="18" rx="1.5" fill="var(--rose)"/>
     <text x="48" y="311">Kiểm thử phần mềm</text>
+    <rect x="34" y="329" width="3" height="18" rx="1.5" fill="var(--cyan)"/>
+    <text x="48" y="344">Lập trình C#</text>
   </g>
   <g class="mono quiet" font-size="13" text-anchor="end">
-    <text x="426" y="244">C# · JAVASCRIPT · REACT</text>
-    <text x="426" y="277">PYTHON · FASTAPI</text>
+    <text x="426" y="244">JS · REACT · EXPRESS</text>
+    <text x="426" y="277">CLAUDE API · PYTHON</text>
     <text x="426" y="310">JEST · PLAYWRIGHT</text>
+    <text x="426" y="343">.NET · ASP.NET CORE</text>
   </g>
 
-  <g transform="translate(699 171)">
+  <g transform="translate(693 188) scale(1.17)">
+    <circle r="157" fill="url(#globe-aura)"/>
     <circle r="146" fill="none" stroke="var(--cyan)" stroke-opacity=".32" stroke-width="1.2"/>
     <circle r="136" class="orbit" fill="none" stroke="var(--rose)" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="17 8 2 13"/>
     <circle r="120" fill="url(#globe)" stroke="var(--cyan)" stroke-opacity=".55"/>
+    <path id="globe-ring-beam" d="M0 -146a146 146 0 0 1 116 57" fill="none" stroke="url(#beam)" stroke-width="1.8" stroke-linecap="round"/>
     <g fill="none" stroke="var(--cyan)" stroke-opacity=".22">
       <ellipse rx="62" ry="119" transform="rotate(-23)"/>
       <ellipse rx="96" ry="119" transform="rotate(-23)"/>
@@ -104,7 +127,7 @@
     </g>
   </g>
 
-  <g class="mono">
+  <g class="mono" transform="translate(0 42)">
     <rect x="22" y="331" width="856" height="49" rx="12" fill="var(--plate)" stroke="var(--line)"/>
     <path class="wave" d="M40 352v3m5-4v5m5-7v9m5-12v15m5-18v21m5-20v19m5-16v13m5-10v7m5-5v3m5-2v1m5-2v3m5-5v7m5-9v11m5-9v7" fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round"/>
     <text x="120" y="352" class="ink" font-weight="700" font-size="15">@TdatVn-fpt</text>
@@ -122,5 +145,5 @@
     <text x="791" y="352" text-anchor="middle" class="cyan" font-weight="700" font-size="17">2023–2027</text>
     <text x="791" y="368" text-anchor="middle" class="quiet" font-size="11">KỸ THUẬT PHẦN MỀM</text>
   </g>
-  <rect x="1" y="1" width="898" height="394" rx="18" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <rect x="1" y="1" width="898" height="437" rx="18" fill="none" stroke="var(--line)" stroke-width="2"/>
 </svg>

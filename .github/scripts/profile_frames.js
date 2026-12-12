@@ -4,11 +4,17 @@ const dotLayers = [...document.querySelectorAll("#globe-dots path")];
 const cursor = document.querySelector("#hero-cursor");
 const wave = document.querySelector(".wave");
 const orbit = document.querySelector(".orbit");
+const heroEdgeBeam = document.querySelector("#hero-edge-beam");
+const heroNameBeam = document.querySelector("#hero-name-beam");
+const heroNameAccent = document.querySelector("#name-accent");
+const heroFocus = [...document.querySelectorAll("#hero-focus-backgrounds rect")];
+const globeRingBeam = document.querySelector("#globe-ring-beam");
 const toolkitCommand = document.querySelector("#toolkit-command");
 const toolkitCommandText = toolkitCommand?.textContent;
 const toolkitCursor = document.querySelector("#toolkit-cursor");
 const toolkitActiveRow = document.querySelector("#toolkit-active-row");
 const toolkitOutputRows = [...document.querySelectorAll("#toolkit-output text")];
+const terminalEdgeBeam = document.querySelector("#terminal-edge-beam");
 const points = [];
 const connections = [];
 const routes = [
@@ -18,6 +24,10 @@ const routes = [
   [4.1, -0.49, 5.15, 0.33, "cyan"],
   [5.0, 0.44, 5.8, -0.55, "rose"],
   [5.55, 0.18, 6.28, 0.67, "cyan"],
+  [0.22, 0.59, 1.38, 0.21, "cyan"],
+  [2.25, 0.52, 3.13, 0.09, "rose"],
+  [3.30, -0.38, 4.07, 0.51, "cyan"],
+  [4.80, -0.14, 5.56, 0.38, "rose"],
 ];
 
 function addShape(parent, name, attributes) {
@@ -28,6 +38,10 @@ function addShape(parent, name, attributes) {
   parent.append(shape);
   return shape;
 }
+
+const dotScan = dotLayers.length ? addShape(dotLayers[0].parentNode, "path", {
+  stroke: "var(--rose)", "stroke-width": "2.6", "stroke-opacity": ".77",
+}) : null;
 
 if (dotLayers.length) {
   const command = document.querySelector("#hero-command").getBBox();
@@ -54,18 +68,22 @@ if (dotLayers.length) {
     const color = "var(--" + tone + ")";
     const group = addShape(layer, "g", { stroke: color });
     const arc = addShape(group, "path", { fill: "none", "stroke-width": "1.7" });
+    const glow = addShape(group, "circle", { r: "7", fill: color, opacity: ".19", stroke: "none" });
+    const packet = addShape(group, "circle", { r: "2.8", fill: "var(--plate)", "stroke-width": "1.7" });
     const pulse = addShape(group, "circle", { fill: "none", "stroke-width": "1.3" });
     const start = addShape(group, "circle", { r: "4.4", fill: "var(--plate)", "stroke-width": "2.4" });
     const end = addShape(group, "circle", { r: "3", fill: color });
-    connections.push({ startLon, startLat, endLon, endLat, group, arc, pulse, start, end });
+    connections.push({ startLon, startLat, endLon, endLat, group, arc, glow, packet, pulse, start, end });
   }
 }
 
-function project(lon, lat, angle) {
+function project(lon, lat, angle, pitch) {
   const x = Math.cos(lat) * Math.sin(lon + angle);
   const y = Math.sin(lat);
   const z = Math.cos(lat) * Math.cos(lon + angle);
-  return { x: 118 * x, y: -118 * (0.965 * y + 0.26 * z), depth: 0.965 * z - 0.26 * y };
+  const sinPitch = Math.sin(pitch);
+  const cosPitch = Math.cos(pitch);
+  return { x: 118 * x, y: -118 * (cosPitch * y + sinPitch * z), depth: cosPitch * z - sinPitch * y };
 }
 
 function positionCircle(element, point) {
@@ -75,35 +93,55 @@ function positionCircle(element, point) {
 
 function paintHero(phase) {
   const angle = phase * tau;
+  const pitch = 0.24 + 0.06 * Math.sin(angle * 2);
   const paths = ["", "", ""];
+  const scanLatitude = -1.54 + (phase * 2 % 1) * 3.08;
+  let scanPath = "";
   for (const point of points) {
-    const projection = project(point.lon, point.lat, angle);
+    const projection = project(point.lon, point.lat, angle, pitch);
     if (projection.depth > 0) {
-      paths[point.layer] += "M" + projection.x.toFixed(1) + " " + projection.y.toFixed(1) + "h.01";
+      const dot = "M" + projection.x.toFixed(1) + " " + projection.y.toFixed(1) + "h.01";
+      paths[point.layer] += dot;
+      if (point.layer !== 2 && Math.abs(point.lat - scanLatitude) < 0.13) {
+        scanPath += dot;
+      }
     }
   }
   dotLayers.forEach((layer, index) => layer.setAttribute("d", paths[index]));
+  dotScan.setAttribute("d", scanPath);
 
   for (const [index, route] of connections.entries()) {
-    const start = project(route.startLon, route.startLat, angle);
-    const end = project(route.endLon, route.endLat, angle);
+    const start = project(route.startLon, route.startLat, angle, pitch);
+    const end = project(route.endLon, route.endLat, angle, pitch);
     const visibility = Math.max(0, Math.min(1, start.depth * 4, end.depth * 4));
     route.group.setAttribute("opacity", visibility);
     if (visibility === 0) continue;
 
     const controlX = (start.x + end.x) / 2;
-    const controlY = (start.y + end.y) / 2 - 23;
+    const controlY = (start.y + end.y) / 2 - 29;
     route.arc.setAttribute("d", "M" + start.x + " " + start.y
       + "Q" + controlX + " " + controlY + " " + end.x + " " + end.y);
     positionCircle(route.start, start);
     positionCircle(route.end, end);
     positionCircle(route.pulse, start);
-    const beat = (phase * 4 + index / routes.length) % 1;
-    route.pulse.setAttribute("r", 5 + 10 * beat);
-    route.pulse.setAttribute("opacity", 0.82 * (1 - beat));
+    const travel = (phase * 2 + index / routes.length) % 1;
+    const reverse = 1 - travel;
+    const signal = {
+      x: reverse ** 2 * start.x + 2 * reverse * travel * controlX + travel ** 2 * end.x,
+      y: reverse ** 2 * start.y + 2 * reverse * travel * controlY + travel ** 2 * end.y,
+    };
+    positionCircle(route.glow, signal);
+    positionCircle(route.packet, signal);
+    route.pulse.setAttribute("r", 5 + 10 * travel);
+    route.pulse.setAttribute("opacity", 0.82 * (1 - travel));
   }
 
   orbit.setAttribute("stroke-dashoffset", -80 * phase);
+  globeRingBeam.setAttribute("transform", "rotate(" + (phase * 1080) + ")");
+  heroEdgeBeam.setAttribute("transform", "translate(" + (phase * 1080) + " 0)");
+  heroNameBeam.setAttribute("transform", "translate(" + (34 + (phase * 2 % 1) * 520) + " 0)");
+  heroNameAccent.setAttribute("offset", 0.66 + 0.12 * Math.cos(angle));
+  heroFocus.forEach((row, index) => row.setAttribute("fill-opacity", index === Math.floor(phase * 4) ? ".15" : ".035"));
   wave.style.transformOrigin = "69px 354px";
   wave.style.transform = "scaleY(" + (0.72 + 0.28 * Math.cos(5 * angle)) + ")";
   cursor.setAttribute("opacity", Math.cos(5 * angle) > 0 ? "1" : "0.15");
@@ -111,6 +149,7 @@ function paintHero(phase) {
 
 function paintToolkit(phase) {
   const angle = tau * phase;
+  terminalEdgeBeam.setAttribute("transform", "translate(" + (phase * 1070) + " 0)");
   const x = Math.cos(angle);
   const y = Math.sin(angle);
   const radius = 1 / (Math.abs(x) / 76 + Math.abs(y) / 62);
@@ -121,17 +160,16 @@ function paintToolkit(phase) {
   positionCircle(document.querySelector("#toolkit-signal"), marker);
   document.querySelector("#toolkit-sweep").setAttribute("opacity", "0.68");
 
-  const typingDuration = 0.22;
+  const typingDuration = 0.52;
   const typedCharacters = Math.ceil(toolkitCommandText.length * Math.min(phase / typingDuration, 1));
   toolkitCommand.textContent = toolkitCommandText.slice(0, typedCharacters);
-  toolkitCursor.setAttribute("x", 40 + toolkitCommand.getComputedTextLength() + 6);
+  toolkitCursor.setAttribute("x", Number(toolkitCommand.getAttribute("x")) + toolkitCommand.getComputedTextLength() + 6);
   toolkitCursor.setAttribute("opacity", phase < typingDuration || Math.cos(5 * angle) > 0 ? "0.85" : "0");
 
-  const rowProgress = Math.max(0, (phase - typingDuration) / (1 - typingDuration));
-  const rowIndex = Math.min(toolkitOutputRows.length - 1, Math.floor(rowProgress * toolkitOutputRows.length));
-  const rowTop = Number(toolkitOutputRows[rowIndex].getAttribute("y")) - 16;
+  const rowIndex = Math.floor(phase * 4) * 3;
+  const rowTop = Number(toolkitOutputRows[rowIndex].getAttribute("y")) - 13;
   toolkitActiveRow.setAttribute("transform", "translate(0 " + rowTop + ")");
-  toolkitActiveRow.setAttribute("opacity", phase < typingDuration ? "0" : "1");
+  toolkitActiveRow.setAttribute("opacity", "1");
 }
 
 window.paintProfileFrame = dotLayers.length ? paintHero : paintToolkit;

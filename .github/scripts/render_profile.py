@@ -16,7 +16,8 @@ SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parents[1]
 ASSETS = ROOT / "assets"
 STATE = ROOT / ".github" / "profile-stats.json"
-SCENES = {"hero": ("profile.svg", 48), "toolkit": ("toolkit.svg", 36)}
+SCENES = {"hero": ("profile.svg", 64, 256), "toolkit": ("toolkit.svg", 56, 192)}
+FRAME_DURATION_MS = 40
 THEMES = {"light": "#ffffff", "dark": "#0d1117"}
 PROJECTS = ("TdatVn-fpt/MedShield", "BABEO1610/Ielts-Online-Tests")
 
@@ -43,32 +44,32 @@ def render_signature():
         Path(__file__),
         SCRIPTS / "profile_frames.js",
         SCRIPTS / "requirements.txt",
-        *(ASSETS / svg for svg, _ in SCENES.values()),
+        *(ASSETS / scene[0] for scene in SCENES.values()),
     ):
         digest.update(path.read_text(encoding="utf-8").encode("utf-8"))
     return digest.hexdigest()
 
 
-def encode_gif(frames, output):
-    # Use a single palette so stationary text and backgrounds do not flicker.
-    samples = Image.new("RGB", (240, 120 * 8))
-    for index in range(8):
-        sample = frames[index * len(frames) // 8].copy()
-        sample.thumbnail((240, 120))
-        samples.paste(sample, (0, 120 * index))
-    palette = samples.quantize(colors=256, method=Image.Quantize.MEDIANCUT)
+def encode_gif(frames, output, color_count):
+    # Sample full-resolution frames to retain small, saturated highlights and keep text stable.
+    sample_count = 6
+    width, height = frames[0].size
+    samples = Image.new("RGB", (width, height * sample_count))
+    for index in range(sample_count):
+        samples.paste(frames[index * len(frames) // sample_count], (0, height * index))
+    palette = samples.quantize(colors=color_count, method=Image.Quantize.MEDIANCUT)
     indexed = [frame.quantize(palette=palette, dither=Image.Dither.NONE) for frame in frames]
     indexed[0].save(
-        output, save_all=True, append_images=indexed[1:], duration=120, loop=0,
+        output, save_all=True, append_images=indexed[1:], duration=FRAME_DURATION_MS, loop=0,
         optimize=True, disposal=1,
     )
     with Image.open(output) as gif:
-        if not gif.is_animated or gif.n_frames < len(frames) - 2 or gif.info["loop"] != 0:
+        if not gif.is_animated or gif.n_frames != len(frames) or gif.info["loop"] != 0:
             raise RuntimeError(f"Expected a looping animation in {output.name}")
 
 
 def render_scene(browser, scene, theme, stats, output):
-    filename, frame_count = SCENES[scene]
+    filename, frame_count, color_count = SCENES[scene]
     source = (ASSETS / filename).read_text(encoding="utf-8")
     svg = ElementTree.fromstring(source)
     width, height = (int(svg.attrib[axis]) for axis in ("width", "height"))
@@ -89,7 +90,7 @@ def render_scene(browser, scene, theme, stats, output):
             page.evaluate("(phase) => window.paintProfileFrame(phase)", index / frame_count)
             with Image.open(BytesIO(page.screenshot())) as png:
                 frames.append(png.convert("RGB"))
-        encode_gif(frames, output)
+        encode_gif(frames, output, color_count)
     finally:
         page.close()
     print(f"Rendered {output.name} ({output.stat().st_size:,} bytes)", flush=True)

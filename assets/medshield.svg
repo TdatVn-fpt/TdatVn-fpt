@@ -12,8 +12,24 @@
     .quiet { fill:var(--quiet); }
     .cyan { fill:var(--cyan); }
     .rose { fill:var(--rose); }
+    .sheen, .edge-trace { opacity:0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .sheen { opacity:1; animation:sheen 6.4s ease-in-out 0s infinite; }
+      .edge-trace { opacity:.58; animation:trace 5.2s linear 0s infinite; }
+    }
+    @keyframes sheen {
+      0%, 12% { transform:translateX(0); }
+      68%, 100% { transform:translateX(593px); }
+    }
+    @keyframes trace { to { stroke-dashoffset:-100; } }
   </style>
   <defs>
+    <clipPath id="sheen-clip"><rect x="2" y="2" width="441" height="165" rx="13"/></clipPath>
+    <linearGradient id="sheen-fill">
+      <stop stop-color="var(--rose)" stop-opacity="0"/>
+      <stop offset=".5" stop-color="var(--rose)" stop-opacity=".16"/>
+      <stop offset="1" stop-color="var(--rose)" stop-opacity="0"/>
+    </linearGradient>
     <radialGradient id="glow" cx="88%" cy="8%" r="75%">
       <stop stop-color="var(--rose)" stop-opacity=".15"/>
       <stop offset="1" stop-color="var(--rose)" stop-opacity="0"/>
@@ -21,6 +37,10 @@
   </defs>
   <rect x="1" y="1" width="443" height="167" rx="14" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
   <rect x="2" y="2" width="441" height="165" rx="13" fill="url(#glow)"/>
+  <g clip-path="url(#sheen-clip)">
+    <rect class="sheen" x="-128" y="1" width="125" height="167" fill="url(#sheen-fill)"/>
+  </g>
+  <rect class="edge-trace" x="1" y="1" width="443" height="167" rx="14" fill="none" stroke="var(--rose)" stroke-width="1.35" pathLength="100" stroke-dasharray="18 82"/>
   <path d="M16 1H228" stroke="var(--rose)" stroke-width="2" stroke-linecap="round"/>
   <g transform="translate(20 18)" fill="none" stroke="var(--rose)">
     <rect width="48" height="48" rx="11" fill="var(--rose)" fill-opacity=".09" stroke-opacity=".45"/>
