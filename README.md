@@ -1,5 +1,9 @@
 <div align="center">
-  <img src="assets/profile.svg" width="100%" alt="Nguyễn Tiến Đạt (@TdatVn-fpt) · Fullstack Developer · Sinh viên Kỹ thuật phần mềm tại FPT University (2023–2027). Phát triển web, tích hợp AI và kiểm thử phần mềm." />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/profile.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.gif" />
+    <img src="assets/hero-light.gif" width="100%" alt="Nguyễn Tiến Đạt (@TdatVn-fpt) · Fullstack Developer · Sinh viên Kỹ thuật phần mềm tại FPT University (2023–2027). Phát triển web, tích hợp AI và kiểm thử phần mềm." />
+  </picture>
 </div>
 
 <!-- Dự án công khai -->
@@ -9,7 +13,11 @@
 </p>
 
 <div align="center">
-  <img src="assets/toolkit.svg" width="100%" alt="Kỹ năng và kinh nghiệm. Thực tập phát triển phần mềm với C# và JavaScript. Ngôn ngữ: C#, JavaScript, TypeScript, Java, Python, SQL. Frontend: React, Next.js, Vite, Tailwind CSS, Bootstrap. Backend: .NET, ASP.NET Core, Node.js, Express, FastAPI, Spring Boot, Jakarta Servlet/JSP. Desktop: Windows Forms. API: REST, JWT, Socket.IO, PayOS SDK. Dữ liệu: PostgreSQL, SQL Server, Redis, Supabase, Entity Framework Core, Prisma. AI: Claude API, prompt engineering. Kiểm thử: Jest, JUnit, Playwright, ESLint. Quản lý mã nguồn: Git, TortoiseSVN. Công cụ: Docker, GitHub Actions, Linux, PowerShell, Maven." />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/toolkit.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-dark.gif" />
+    <img src="assets/toolkit-light.gif" width="100%" alt="Kỹ năng và kinh nghiệm. Thực tập phát triển phần mềm với C# và JavaScript. Ngôn ngữ: C#, JavaScript, TypeScript, Java, Python, SQL. Frontend: React, Next.js, Vite, Tailwind CSS, Bootstrap. Backend: .NET, ASP.NET Core, Node.js, Express, FastAPI, Spring Boot, Jakarta Servlet/JSP. Desktop: Windows Forms. API: REST, JWT, Socket.IO, PayOS SDK. Dữ liệu: PostgreSQL, SQL Server, Redis, Supabase, Entity Framework Core, Prisma. AI: Claude API, prompt engineering. Kiểm thử: Jest, JUnit, Playwright, ESLint. Quản lý mã nguồn: Git, TortoiseSVN. Công cụ: Docker, GitHub Actions, Linux, PowerShell, Maven." />
+  </picture>
 </div>
 
 <!-- Liên hệ -->

@@ -30,6 +30,7 @@
     <circle cx="51" cy="18" r="4" fill="var(--cyan)"/>
     <text x="66" y="23" class="quiet">tdat@fullstack ~ /toolkit</text>
     <text x="22" y="64" class="ink" font-weight="700"><tspan class="rose">$</tspan> cat stack.txt</text>
+    <rect id="toolkit-cursor" x="158" y="52" width="8" height="15" rx="1" fill="var(--cyan)" opacity="0"/>
     <g class="cyan" font-weight="700">
       <text x="22" y="92">[LANG]</text>
       <text x="22" y="115">[WEB]</text>
@@ -62,6 +63,10 @@
     <path d="M0-62l76 62L0 62-76 0zM0-42l52 42L0 42-52 0zM0-23l28 23L0 23-28 0zM-76 0H76M0-62V62" stroke="var(--line)" fill="none"/>
     <path d="M0-62l76 62L0 62-76 0z" fill="var(--cyan)" fill-opacity=".10" stroke="var(--cyan)" stroke-width="1.4"/>
     <path d="M0-62L76 0 0 62-76 0z" fill="none" stroke="var(--rose)" stroke-width="1.1" stroke-dasharray="2 12"/>
+    <g id="toolkit-sweep" opacity="0" fill="none" stroke="var(--cyan)">
+      <line id="toolkit-ray" x1="0" y1="0" stroke-width="2"/>
+      <circle id="toolkit-signal" r="3" fill="var(--plate)" stroke-width="2"/>
+    </g>
     <g fill="var(--plate)" stroke="var(--cyan)" stroke-width="2">
       <circle cy="-62" r="4"/><circle cx="76" r="4"/><circle cy="62" r="4"/><circle cx="-76" r="4"/>
     </g>
