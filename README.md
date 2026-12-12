@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TdatVn-fpt/TdatVn-fpt/refs/heads/main/assets/hero-dark.gif?v=radar-2" />
-    <img src="https://raw.githubusercontent.com/TdatVn-fpt/TdatVn-fpt/refs/heads/main/assets/hero-light.gif?v=radar-2" width="100%" alt="Nguyễn Tiến Đạt (@TdatVn-fpt) · Fullstack Developer · Sinh viên Kỹ thuật phần mềm tại FPT University (2023–2027). Phát triển web, tích hợp AI và kiểm thử phần mềm." />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TdatVn-fpt/TdatVn-fpt/refs/heads/main/assets/hero-dark.gif?v=clean-header" />
+    <img src="https://raw.githubusercontent.com/TdatVn-fpt/TdatVn-fpt/refs/heads/main/assets/hero-light.gif?v=clean-header" width="100%" alt="Nguyễn Tiến Đạt (@TdatVn-fpt) · Fullstack Developer · Sinh viên Kỹ thuật phần mềm (2023–2027). Phát triển web, tích hợp AI và kiểm thử phần mềm." />
   </picture>
 </div>
 
