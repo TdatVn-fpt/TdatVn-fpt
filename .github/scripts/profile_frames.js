@@ -4,6 +4,11 @@ const dotLayers = [...document.querySelectorAll("#globe-dots path")];
 const cursor = document.querySelector("#hero-cursor");
 const wave = document.querySelector(".wave");
 const orbit = document.querySelector(".orbit");
+const toolkitCommand = document.querySelector("#toolkit-command");
+const toolkitCommandText = toolkitCommand?.textContent;
+const toolkitCursor = document.querySelector("#toolkit-cursor");
+const toolkitActiveRow = document.querySelector("#toolkit-active-row");
+const toolkitOutputRows = [...document.querySelectorAll("#toolkit-output text")];
 const points = [];
 const connections = [];
 const routes = [
@@ -115,8 +120,18 @@ function paintToolkit(phase) {
   ray.setAttribute("y2", marker.y);
   positionCircle(document.querySelector("#toolkit-signal"), marker);
   document.querySelector("#toolkit-sweep").setAttribute("opacity", "0.68");
-  document.querySelector("#toolkit-cursor")
-    .setAttribute("opacity", Math.cos(5 * angle) > 0 ? "0.85" : "0");
+
+  const typingDuration = 0.22;
+  const typedCharacters = Math.ceil(toolkitCommandText.length * Math.min(phase / typingDuration, 1));
+  toolkitCommand.textContent = toolkitCommandText.slice(0, typedCharacters);
+  toolkitCursor.setAttribute("x", 40 + toolkitCommand.getComputedTextLength() + 6);
+  toolkitCursor.setAttribute("opacity", phase < typingDuration || Math.cos(5 * angle) > 0 ? "0.85" : "0");
+
+  const rowProgress = Math.max(0, (phase - typingDuration) / (1 - typingDuration));
+  const rowIndex = Math.min(toolkitOutputRows.length - 1, Math.floor(rowProgress * toolkitOutputRows.length));
+  const rowTop = Number(toolkitOutputRows[rowIndex].getAttribute("y")) - 16;
+  toolkitActiveRow.setAttribute("transform", "translate(0 " + rowTop + ")");
+  toolkitActiveRow.setAttribute("opacity", phase < typingDuration ? "0" : "1");
 }
 
 window.paintProfileFrame = dotLayers.length ? paintHero : paintToolkit;

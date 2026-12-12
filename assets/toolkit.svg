@@ -24,12 +24,16 @@
     <path d="M1 35H610M610 1V364" stroke="var(--line)"/>
     <path d="M1 1H899" stroke="url(#accent)" stroke-width="3"/>
   </g>
+  <g id="toolkit-active-row" opacity="0" aria-hidden="true">
+    <rect x="11" width="586" height="21" rx="5" fill="var(--cyan)" fill-opacity=".16"/>
+    <path d="M12 5v11" fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
   <g class="mono" font-size="15">
     <circle cx="21" cy="18" r="4" fill="var(--rose)"/>
     <circle cx="36" cy="18" r="4" fill="#cd8e42"/>
     <circle cx="51" cy="18" r="4" fill="var(--cyan)"/>
     <text x="66" y="23" class="quiet">tdat@fullstack ~ /toolkit</text>
-    <text x="22" y="64" class="ink" font-weight="700"><tspan class="rose">$</tspan> cat stack.txt</text>
+    <text x="22" y="64" class="ink" font-weight="700"><tspan class="rose">$</tspan><tspan id="toolkit-command" x="40">cat stack.txt</tspan></text>
     <rect id="toolkit-cursor" x="158" y="52" width="8" height="15" rx="1" fill="var(--cyan)" opacity="0"/>
     <g class="cyan" font-weight="700">
       <text x="22" y="92">[LANG]</text>
@@ -43,7 +47,7 @@
       <text x="22" y="322">[VCS]</text>
       <text x="22" y="345">[DEVOPS]</text>
     </g>
-    <g class="ink">
+    <g id="toolkit-output" class="ink">
       <text x="114" y="92">C# · JavaScript · TypeScript · Java · Python · SQL</text>
       <text x="114" y="115">React · Next.js · Vite · Tailwind CSS · Bootstrap</text>
       <text x="114" y="138">.NET · ASP.NET Core · Node.js · Express · FastAPI</text>
@@ -64,8 +68,8 @@
     <path d="M0-62l76 62L0 62-76 0z" fill="var(--cyan)" fill-opacity=".10" stroke="var(--cyan)" stroke-width="1.4"/>
     <path d="M0-62L76 0 0 62-76 0z" fill="none" stroke="var(--rose)" stroke-width="1.1" stroke-dasharray="2 12"/>
     <g id="toolkit-sweep" opacity="0" fill="none" stroke="var(--cyan)">
-      <line id="toolkit-ray" x1="0" y1="0" stroke-width="2"/>
-      <circle id="toolkit-signal" r="3" fill="var(--plate)" stroke-width="2"/>
+      <line id="toolkit-ray" x1="0" y1="0" stroke-width="2.5"/>
+      <circle id="toolkit-signal" r="4" fill="var(--plate)" stroke-width="2"/>
     </g>
     <g fill="var(--plate)" stroke="var(--cyan)" stroke-width="2">
       <circle cy="-62" r="4"/><circle cx="76" r="4"/><circle cy="62" r="4"/><circle cx="-76" r="4"/>
