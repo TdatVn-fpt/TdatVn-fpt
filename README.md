@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.gif" />
-    <img src="assets/hero-light.gif" width="100%" alt="Nguyễn Tiến Đạt (@TdatVn-fpt) · Fullstack Developer · Sinh viên Kỹ thuật phần mềm tại FPT University (2023–2027). Phát triển web, tích hợp AI và kiểm thử phần mềm." />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TdatVn-fpt/TdatVn-fpt/refs/heads/main/assets/hero-dark.gif?v=radar-2" />
+    <img src="https://raw.githubusercontent.com/TdatVn-fpt/TdatVn-fpt/refs/heads/main/assets/hero-light.gif?v=radar-2" width="100%" alt="Nguyễn Tiến Đạt (@TdatVn-fpt) · Fullstack Developer · Sinh viên Kỹ thuật phần mềm tại FPT University (2023–2027). Phát triển web, tích hợp AI và kiểm thử phần mềm." />
   </picture>
 </div>
 
@@ -13,8 +13,8 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-dark.gif" />
-    <img src="assets/toolkit-light.gif" width="100%" alt="Kỹ năng và kinh nghiệm. Thực tập phát triển phần mềm với C# và JavaScript. Ngôn ngữ: C#, JavaScript, TypeScript, Java, Python, SQL. Frontend: React, Next.js, Vite, Tailwind CSS, Bootstrap. Backend: .NET, ASP.NET Core, Node.js, Express, FastAPI, Spring Boot, Jakarta Servlet/JSP. Desktop: Windows Forms. API: REST, JWT, Socket.IO, PayOS SDK. Dữ liệu: PostgreSQL, SQL Server, Redis, Supabase, Entity Framework Core, Prisma. AI: Claude API, prompt engineering. Kiểm thử: Jest, JUnit, Playwright, ESLint. Quản lý mã nguồn: Git, TortoiseSVN. Công cụ: Docker, GitHub Actions, Linux, PowerShell, Maven." />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TdatVn-fpt/TdatVn-fpt/refs/heads/main/assets/toolkit-dark.gif?v=radar-2" />
+    <img src="https://raw.githubusercontent.com/TdatVn-fpt/TdatVn-fpt/refs/heads/main/assets/toolkit-light.gif?v=radar-2" width="100%" alt="Kỹ năng và kinh nghiệm. Thực tập phát triển phần mềm với C# và JavaScript. Ngôn ngữ: C#, JavaScript, TypeScript, Java, Python, SQL. Frontend: React, Next.js, Vite, Tailwind CSS, Bootstrap. Backend: .NET, ASP.NET Core, Node.js, Express, FastAPI, Spring Boot, Jakarta Servlet/JSP. Desktop: Windows Forms. API: REST, JWT, Socket.IO, PayOS SDK. Dữ liệu: PostgreSQL, SQL Server, Redis, Supabase, Entity Framework Core, Prisma. AI: Claude API, prompt engineering. Kiểm thử: Jest, JUnit, Playwright, ESLint. Quản lý mã nguồn: Git, TortoiseSVN. Công cụ: Docker, GitHub Actions, Linux, PowerShell, Maven." />
   </picture>
 </div>
 
