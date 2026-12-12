@@ -7,8 +7,8 @@
 
 <!-- Dự án công khai -->
 <p align="center">
-  <a href="https://github.com/TdatVn-fpt/MedShield"><img src="assets/medshield.svg" width="49%" alt="MedShield · Nhận diện và che thông tin định danh trong văn bản y tế tiếng Việt. Python, FastAPI, React." /></a>
-  <a href="https://github.com/BABEO1610/Ielts-Online-Tests"><img src="assets/ieltszone.svg" width="49%" alt="IELTSZone · Dự án nhóm xây nền tảng luyện IELTS với AI hỗ trợ chấm Writing và Speaking. React, Express, PostgreSQL." /></a>
+  <a href="https://github.com/TdatVn-fpt/MedShield"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/medshield-dark.gif" /><img src="assets/medshield-light.gif" width="49%" alt="MedShield · Nhận diện và che thông tin định danh trong văn bản y tế tiếng Việt. Python, FastAPI, React." /></picture></a>
+  <a href="https://github.com/BABEO1610/Ielts-Online-Tests"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ieltszone-dark.gif" /><img src="assets/ieltszone-light.gif" width="49%" alt="IELTSZone · Dự án nhóm xây nền tảng luyện IELTS với AI hỗ trợ chấm Writing và Speaking. React, Express, PostgreSQL." /></picture></a>
 </p>
 
 <div align="center">
@@ -20,7 +20,7 @@
 
 <!-- Liên hệ -->
 <p align="center">
-  <a href="mailto:tiendatwork1.12@gmail.com"><img src="assets/email.svg" width="32.5%" alt="Email · tiendatwork1.12@gmail.com" /></a>
-  <a href="https://www.facebook.com/nguyen.tien.at.132262"><img src="assets/facebook.svg" width="32.5%" alt="Facebook · Nguyễn Tiến Đạt" /></a>
-  <a href="https://www.tiktok.com/@tiendat011205"><img src="assets/tiktok.svg" width="32.5%" alt="TikTok · @tiendat011205" /></a>
+  <a href="mailto:tiendatwork1.12@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/email-dark.gif" /><img src="assets/email-light.gif" width="32.5%" alt="Email · tiendatwork1.12@gmail.com" /></picture></a>
+  <a href="https://www.facebook.com/nguyen.tien.at.132262"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/facebook-dark.gif" /><img src="assets/facebook-light.gif" width="32.5%" alt="Facebook · Nguyễn Tiến Đạt" /></picture></a>
+  <a href="https://www.tiktok.com/@tiendat011205"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiktok-dark.gif" /><img src="assets/tiktok-light.gif" width="32.5%" alt="TikTok · @tiendat011205" /></picture></a>
 </p>
