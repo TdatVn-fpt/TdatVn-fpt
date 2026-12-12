@@ -10,7 +10,7 @@ on:
       - 'assets/toolkit.svg'
   workflow_dispatch:
   schedule:
-    - cron: '23 0 * * *'
+    - cron: '7,22,37,52 * * * *'
 
 concurrency:
   group: profile-animations
