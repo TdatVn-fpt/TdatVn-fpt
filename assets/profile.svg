@@ -47,12 +47,12 @@
     <text x="253" y="47" class="cyan">PUBLIC GITHUB</text>
   </g>
 
-  <text x="29" y="118" class="sans" fill="url(#name)" font-weight="780" font-size="59" letter-spacing="-1.7">Nguyễn Tiến Đạt</text>
+  <text x="29" y="118" class="sans" fill="url(#name)" font-weight="780" font-size="59" letter-spacing="-1.7" textLength="445" lengthAdjust="spacingAndGlyphs">Nguyễn Tiến Đạt</text>
   <path d="M33 137H424" stroke="var(--line)" stroke-width="2"/>
   <path d="M33 137h161" stroke="url(#name)" stroke-width="2"/>
   <text x="33" y="172" class="sans rose" font-weight="700" font-size="25">Fullstack Developer</text>
-  <text x="34" y="207" class="mono ink" font-weight="700" font-size="18"><tspan class="cyan">&gt;</tspan> Ship it, test it, improve it.</text>
-  <rect id="hero-cursor" x="337" y="192" width="8" height="18" rx="1" fill="var(--line)"/>
+  <text id="hero-command" x="34" y="207" class="mono ink" font-weight="700" font-size="18"><tspan class="cyan">&gt;</tspan> Ship it, test it, improve it.</text>
+  <rect id="hero-cursor" x="375" y="192" width="8" height="18" rx="1" fill="var(--line)"/>
 
   <g class="sans ink" font-weight="650" font-size="18">
     <rect x="33" y="225" width="406" height="28" rx="6" fill="var(--cyan)" fill-opacity=".065" stroke="var(--cyan)" stroke-opacity=".17"/>

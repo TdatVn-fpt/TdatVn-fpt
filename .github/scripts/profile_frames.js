@@ -25,6 +25,9 @@ function addShape(parent, name, attributes) {
 }
 
 if (dotLayers.length) {
+  const command = document.querySelector("#hero-command").getBBox();
+  cursor.setAttribute("x", command.x + command.width + 6);
+
   for (let row = -12; row <= 12; row += 1) {
     const lat = row * Math.PI / 27;
     const columns = Math.round(50 * Math.cos(lat));
